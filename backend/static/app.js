@@ -8,7 +8,7 @@ function generate() {
         tempo: document.getElementById("tempo").value
     };
 
-    fetch("http://localhost:5000/gen", {
+    fetch("http://localhost:5000/api/generate", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
