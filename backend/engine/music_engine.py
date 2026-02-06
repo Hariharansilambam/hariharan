@@ -1,6 +1,6 @@
-from rules.talam_rules import talam_duration
-from rules.gamakas_rules import apply_gamaka
-from rules.ragam_rules import validate_ragam
+from backend.rules.talam_rules import talam_duration
+from backend.rules.gamakas_rules import apply_gamaka
+from backend.rules.raga_rules import validate_ragam
 
 SWARA_FREQ = {
     "S": 261.63,
@@ -25,12 +25,12 @@ def build_music(data):
 
     sequence = []
 
-    for i, _ in enumerate(lyrics):
+    for i in range(len(lyrics)):
         note = swaras[i % len(swaras)]
         gamaka_notes = apply_gamaka(note, gamaka)
 
         for g_note, weight in gamaka_notes:
-            freq = SWARA_FREQ[g_note] * (pitch / 220)
-            sequence.append((freq, duration * weight / len(lyrics)))
+            freq = SWARA_FREQ[g_note] * pitch
+            sequence.append((freq, duration * weight))
 
     return sequence

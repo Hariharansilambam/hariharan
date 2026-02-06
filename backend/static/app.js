@@ -1,34 +1,48 @@
-function generate() {
-    const data = {
-        lyrics: document.getElementById("lyrics").value,
-        ragam: document.getElementById("ragam").value,
-        talam: document.getElementById("talam").value,
-        gamaka: document.getElementById("gamaka").value,
-        pitch: document.getElementById("pitch").value,
-        tempo: document.getElementById("tempo").value
-    };
+const canvas = document.getElementById("pitchCanvas");
+const ctx = canvas.getContext("2d");
 
-    fetch("http://localhost:5000/api/generate", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-    })
-    .then(response => {
-        if (!response.ok) {
-            return response.text().then(t => { throw new Error(t); });
+const advToggle = document.getElementById("advancedMode");
+const advControls = document.getElementById("advancedControls");
+
+advToggle.onchange = () => {
+    advControls.style.display = advToggle.checked ? "block" : "none";
+    drawPitchCurve();
+};
+
+["pitch","tempo","gamaka","gamakaIntensity"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.oninput = drawPitchCurve;
+});
+
+function drawPitchCurve() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    const basePitch = parseFloat(document.getElementById("pitch").value);
+    const tempo = parseFloat(document.getElementById("tempo").value);
+    const gamaka = document.getElementById("gamaka").value;
+    const intensity = document.getElementById("gamakaIntensity")?.value || 5;
+
+    ctx.beginPath();
+    ctx.moveTo(0, canvas.height/2);
+
+    for (let x=0; x<canvas.width; x++) {
+        let y = canvas.height/2;
+
+        if (gamaka === "kampita") {
+            y += Math.sin(x * 0.05 * tempo) * intensity * 3;
         }
-        return response.blob();
-    })
-    .then(blob => {
-        const audioURL = URL.createObjectURL(blob);
-        const audio = document.getElementById("audio");
-        audio.src = audioURL;
-        audio.play();
-    })
-    .catch(err => {
-        console.error("Generate error:", err);
-        alert("Failed to generate audio. Check console.");
-    });
+        else if (gamaka === "jaru") {
+            y += (x/canvas.width) * intensity * 4;
+        }
+        else if (gamaka === "nokku") {
+            y += Math.sin(x * 0.1) * intensity * 2;
+        }
+
+        ctx.lineTo(x, y);
+    }
+
+    ctx.strokeStyle = "#0077cc";
+    ctx.lineWidth = 2;
+    ctx.stroke();
 }
+drawPitchCurve();

@@ -1,0 +1,88 @@
+MELAKARTA_RAGAS = {
+    1:  {"name": "Kanakangi", "scale": [0,1,3,5,7,8,10]},
+    2:  {"name": "Ratnangi", "scale": [0,1,3,5,7,9,10]},
+    3:  {"name": "Ganamoorthi", "scale": [0,1,3,6,7,8,10]},
+    4:  {"name": "Vanaspati", "scale": [0,1,3,6,7,9,10]},
+    5:  {"name": "Manavati", "scale": [0,1,4,5,7,8,10]},
+    6:  {"name": "Tanarupi", "scale": [0,1,4,5,7,9,10]},
+
+    7:  {"name": "Senavati", "scale": [0,2,3,5,7,8,10]},
+    8:  {"name": "Hanumatodi", "scale": [0,2,3,5,7,9,10]},
+    9:  {"name": "Dhenuka", "scale": [0,2,3,6,7,8,10]},
+    10: {"name": "Natakapriya", "scale": [0,2,3,6,7,9,10]},
+    11: {"name": "Kokilapriya", "scale": [0,2,4,5,7,8,10]},
+    12: {"name": "Rupavati", "scale": [0,2,4,5,7,9,10]},
+
+    13: {"name": "Gayakapriya", "scale": [0,1,3,5,7,8,11]},
+    14: {"name": "Vakulabharanam", "scale": [0,1,3,5,7,9,11]},
+    15: {"name": "Mayamalavagowla", "scale": [0,1,3,6,7,8,11]},
+    16: {"name": "Chakravakam", "scale": [0,1,3,6,7,9,11]},
+    17: {"name": "Suryakantam", "scale": [0,1,4,5,7,8,11]},
+    18: {"name": "Hatakambari", "scale": [0,1,4,5,7,9,11]},
+
+    19: {"name": "Jhankaradhwani", "scale": [0,2,3,5,7,8,11]},
+    20: {"name": "Natabhairavi", "scale": [0,2,3,5,7,9,11]},
+    21: {"name": "Keeravani", "scale": [0,2,3,6,7,8,11]},
+    22: {"name": "Kharaharapriya", "scale": [0,2,3,6,7,9,11]},
+    23: {"name": "Gourimanohari", "scale": [0,2,4,5,7,8,11]},
+    24: {"name": "Varunapriya", "scale": [0,2,4,5,7,9,11]},
+
+    25: {"name": "Mararanjani", "scale": [0,1,3,5,7,8,9]},
+    26: {"name": "Charukesi", "scale": [0,1,3,5,7,9,9]},
+    27: {"name": "Sarasangi", "scale": [0,1,3,6,7,8,9]},
+    28: {"name": "Harikambhoji", "scale": [0,1,3,6,7,9,9]},
+    29: {"name": "Dheerasankarabharanam", "scale": [0,2,4,5,7,9,11]},
+    30: {"name": "Naganandini", "scale": [0,1,4,5,7,9,9]},
+
+    31: {"name": "Yagapriya", "scale": [0,2,3,5,7,8,9]},
+    32: {"name": "Ragavardhini", "scale": [0,2,3,5,7,9,9]},
+    33: {"name": "Gangeyabhushani", "scale": [0,2,3,6,7,8,9]},
+    34: {"name": "Vagadheeswari", "scale": [0,2,3,6,7,9,9]},
+    35: {"name": "Sulini", "scale": [0,2,4,5,7,8,9]},
+    36: {"name": "Chalanata", "scale": [0,2,4,5,7,9,9]},
+
+    37: {"name": "Salagam", "scale": [0,1,3,5,7,8,11]},
+    38: {"name": "Jalarnavam", "scale": [0,1,3,5,7,9,11]},
+    39: {"name": "Jhalavarali", "scale": [0,1,3,6,7,8,11]},
+    40: {"name": "Navaneetam", "scale": [0,1,3,6,7,9,11]},
+    41: {"name": "Pavani", "scale": [0,1,4,5,7,8,11]},
+    42: {"name": "Raghupriya", "scale": [0,1,4,5,7,9,11]},
+
+    43: {"name": "Gavambhodi", "scale": [0,2,3,5,7,8,11]},
+    44: {"name": "Bhavapriya", "scale": [0,2,3,5,7,9,11]},
+    45: {"name": "Subhapanthuvarali", "scale": [0,2,3,6,7,8,11]},
+    46: {"name": "Shadvidhamargini", "scale": [0,2,3,6,7,9,11]},
+    47: {"name": "Suvarnangi", "scale": [0,2,4,5,7,8,11]},
+    48: {"name": "Divyamani", "scale": [0,2,4,5,7,9,11]},
+
+    49: {"name": "Dhavalambari", "scale": [0,1,3,5,7,8,10]},
+    50: {"name": "Namanarayani", "scale": [0,1,3,5,7,9,10]},
+    51: {"name": "Kamavardhini", "scale": [0,1,3,6,7,8,10]},
+    52: {"name": "Ramapriya", "scale": [0,1,3,6,7,9,10]},
+    53: {"name": "Gamanasrama", "scale": [0,1,4,5,7,8,10]},
+    54: {"name": "Vishwambari", "scale": [0,1,4,5,7,9,10]},
+
+    55: {"name": "Syamalangi", "scale": [0,2,3,5,7,8,10]},
+    56: {"name": "Shanmukhapriya", "scale": [0,2,3,5,7,9,10]},
+    57: {"name": "Simhendramadhyamam", "scale": [0,2,3,6,7,8,10]},
+    58: {"name": "Hemavati", "scale": [0,2,3,6,7,9,10]},
+    59: {"name": "Dharmavati", "scale": [0,2,4,5,7,8,10]},
+    60: {"name": "Neetimati", "scale": [0,2,4,5,7,9,10]},
+
+    61: {"name": "Kanthamani", "scale": [0,1,3,5,7,8,11]},
+    62: {"name": "Rishabhapriya", "scale": [0,1,3,5,7,9,11]},
+    63: {"name": "Latangi", "scale": [0,1,3,6,7,8,11]},
+    64: {"name": "Vachaspati", "scale": [0,1,3,6,7,9,11]},
+    65: {"name": "Mechakalyani", "scale": [0,2,4,6,7,9,11]},
+    66: {"name": "Chitrambari", "scale": [0,1,4,5,7,9,11]},
+
+    67: {"name": "Sucharitra", "scale": [0,2,3,5,7,8,11]},
+    68: {"name": "Jyotisvarupini", "scale": [0,2,3,5,7,9,11]},
+    69: {"name": "Dhatuvardhini", "scale": [0,2,3,6,7,8,11]},
+    70: {"name": "Nasikabhushani", "scale": [0,2,3,6,7,9,11]},
+    71: {"name": "Kosalam", "scale": [0,2,4,5,7,8,11]},
+    72: {"name": "Rasikapriya", "scale": [0,3,4,6,7,10,11]},
+}
+
+def get_raga_scale(raga_number):
+    return MELAKARTA_RAGAS[raga_number]
