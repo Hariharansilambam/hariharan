@@ -1,0 +1,11 @@
+sample_rate: 22050
+
+voice:
+  base_pitch: 220.0
+  vibrato_depth: 0.015
+  vibrato_rate: 5.5
+
+render:
+  attack: 0.02
+  release: 0.08
+  normalize: true

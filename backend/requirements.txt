@@ -1,5 +1,4 @@
 flask
 numpy
 soundfile
-scipy
-librosa
+torch

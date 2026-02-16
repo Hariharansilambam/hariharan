@@ -1,36 +1,66 @@
-canvas {
-    border: 1px solid #ccc;
-    background: #fff;
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    margin: 0;
+    padding: 0;
+    color: #fff;
 }
 
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 50px;
-    height: 24px;
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #ffffff;
+    color: #333;
+    padding: 25px;
+    border-radius: 12px;
 }
-.switch input { display:none; }
-.slider {
-    position: absolute;
+
+h1 {
+    text-align: center;
+    color: #c33764;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+select, input[type=range] {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: #1d2671;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
     cursor: pointer;
-    background-color: #ccc;
-    border-radius: 24px;
-    inset: 0;
 }
-.slider:before {
-    content: "";
-    position: absolute;
-    height: 18px;
-    width: 18px;
-    left: 3px;
-    bottom: 3px;
-    background: white;
-    border-radius: 50%;
-    transition: .3s;
+
+button:hover {
+    background: #c33764;
 }
-input:checked + .slider {
-    background-color: #4CAF50;
-}
-input:checked + .slider:before {
-    transform: translateX(26px);
+
+audio {
+    width: 100%;
+    margin-top: 20px;
 }

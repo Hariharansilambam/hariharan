@@ -1,80 +1,94 @@
-def apply_gamaka(note, gamaka_type):
-    gamakas = {
-        "plain": [(note, 1.0)],
+# backend/rules/gamakas_rules.py
 
-        "kampita": [
-            (note, 0.6),
-            (note, 0.4)
-        ],
+import numpy as np
 
-        "nokku": [
-            (note, 0.3),
-            (note, 0.7)
-        ],
+GAMAKAS = {
+    "plain": lambda f: [f],
 
-        "spurita": [
-            (note, 0.5),
-            (note, 0.5)
-        ],
+    "kampita": lambda f: [
+        f,
+        f * 0.98,
+        f * 1.02,
+        f * 0.99,
+        f
+    ],
 
-        "jaru": [
-            (note, 1.0)
-        ],
+    "nokku": lambda f: [
+        f * 1.05,
+        f
+    ],
 
-        "andolita": [
-            (note, 0.4),
-            (note, 0.6)
-        ],
+    "spurita": lambda f: [
+        f,
+        f * 1.03,
+        f
+    ],
 
-        "tribhinna": [
-            (note, 0.33),
-            (note, 0.33),
-            (note, 0.34)
-        ],
+    "jaarU": lambda f: [
+        f * 0.9,
+        f
+    ],
 
-        "mudrita": [
-            (note, 0.8),
-            (note, 0.2)
-        ],
+    "andolita": lambda f: [
+        f * 0.97,
+        f,
+        f * 1.03
+    ],
 
-        "ahata": [
-            (note, 0.25),
-            (note, 0.75)
-        ],
+    "pratyahata": lambda f: [
+        f,
+        0,
+        f
+    ],
 
-        "pratyahata": [
-            (note, 0.75),
-            (note, 0.25)
-        ],
+    "ahata": lambda f: [
+        0,
+        f
+    ],
 
-        "ravai": [
-            (note, 0.5),
-            (note, 0.25),
-            (note, 0.25)
-        ],
+    "valita": lambda f: [
+        f,
+        f * 1.01,
+        f * 0.99
+    ],
 
-        "khampita": [
-            (note, 0.4),
-            (note, 0.3),
-            (note, 0.3)
-        ],
+    "tribhinna": lambda f: [
+        f * 0.97,
+        f,
+        f * 1.03
+    ],
 
-        "ullasita": [
-            (note, 0.6),
-            (note, 0.2),
-            (note, 0.2)
-        ],
+    "mudrita": lambda f: [
+        f * 0.95,
+        f
+    ],
 
-        "plavita": [
-            (note, 0.2),
-            (note, 0.8)
-        ],
+    "kurula": lambda f: [
+        f,
+        f * 1.02,
+        f * 1.04
+    ],
 
-        "kurula": [
-            (note, 0.34),
-            (note, 0.33),
-            (note, 0.33)
-        ]
-    }
+    "kampana": lambda f: [
+        f * 0.96,
+        f,
+        f * 1.04
+    ],
 
-    return gamakas.get(gamaka_type, [(note, 1.0)])
+    "plavita": lambda f: [
+        f * 0.92,
+        f * 0.97,
+        f
+    ],
+
+    "sphurita": lambda f: [
+        f,
+        f * 1.06,
+        f
+    ]
+}
+
+def apply_gamaka(freq, gamaka_name):
+    if gamaka_name not in GAMAKAS:
+        return [freq]
+    return GAMAKAS[gamaka_name](freq)

@@ -1,88 +1,84 @@
-MELAKARTA_RAGAS = {
-    1:  {"name": "Kanakangi", "scale": [0,1,3,5,7,8,10]},
-    2:  {"name": "Ratnangi", "scale": [0,1,3,5,7,9,10]},
-    3:  {"name": "Ganamoorthi", "scale": [0,1,3,6,7,8,10]},
-    4:  {"name": "Vanaspati", "scale": [0,1,3,6,7,9,10]},
-    5:  {"name": "Manavati", "scale": [0,1,4,5,7,8,10]},
-    6:  {"name": "Tanarupi", "scale": [0,1,4,5,7,9,10]},
+# backend/rules/raga_rules.py
 
-    7:  {"name": "Senavati", "scale": [0,2,3,5,7,8,10]},
-    8:  {"name": "Hanumatodi", "scale": [0,2,3,5,7,9,10]},
-    9:  {"name": "Dhenuka", "scale": [0,2,3,6,7,8,10]},
-    10: {"name": "Natakapriya", "scale": [0,2,3,6,7,9,10]},
-    11: {"name": "Kokilapriya", "scale": [0,2,4,5,7,8,10]},
-    12: {"name": "Rupavati", "scale": [0,2,4,5,7,9,10]},
+SWARAS = [
+    "S", "R1", "R2", "R3",
+    "G1", "G2", "G3",
+    "M1", "M2",
+    "P",
+    "D1", "D2", "D3",
+    "N1", "N2", "N3"
+]
 
-    13: {"name": "Gayakapriya", "scale": [0,1,3,5,7,8,11]},
-    14: {"name": "Vakulabharanam", "scale": [0,1,3,5,7,9,11]},
-    15: {"name": "Mayamalavagowla", "scale": [0,1,3,6,7,8,11]},
-    16: {"name": "Chakravakam", "scale": [0,1,3,6,7,9,11]},
-    17: {"name": "Suryakantam", "scale": [0,1,4,5,7,8,11]},
-    18: {"name": "Hatakambari", "scale": [0,1,4,5,7,9,11]},
+BASE_FREQ = 220  # Base Sa frequency
 
-    19: {"name": "Jhankaradhwani", "scale": [0,2,3,5,7,8,11]},
-    20: {"name": "Natabhairavi", "scale": [0,2,3,5,7,9,11]},
-    21: {"name": "Keeravani", "scale": [0,2,3,6,7,8,11]},
-    22: {"name": "Kharaharapriya", "scale": [0,2,3,6,7,9,11]},
-    23: {"name": "Gourimanohari", "scale": [0,2,4,5,7,8,11]},
-    24: {"name": "Varunapriya", "scale": [0,2,4,5,7,9,11]},
+# Valid Ri-Ga combinations
+RI_GA_COMBOS = [
+    ("R1", "G1"),
+    ("R1", "G2"),
+    ("R1", "G3"),
+    ("R2", "G2"),
+    ("R2", "G3"),
+    ("R3", "G3"),
+]
 
-    25: {"name": "Mararanjani", "scale": [0,1,3,5,7,8,9]},
-    26: {"name": "Charukesi", "scale": [0,1,3,5,7,9,9]},
-    27: {"name": "Sarasangi", "scale": [0,1,3,6,7,8,9]},
-    28: {"name": "Harikambhoji", "scale": [0,1,3,6,7,9,9]},
-    29: {"name": "Dheerasankarabharanam", "scale": [0,2,4,5,7,9,11]},
-    30: {"name": "Naganandini", "scale": [0,1,4,5,7,9,9]},
+# Valid Dha-Ni combinations
+DHA_NI_COMBOS = [
+    ("D1", "N1"),
+    ("D1", "N2"),
+    ("D1", "N3"),
+    ("D2", "N2"),
+    ("D2", "N3"),
+    ("D3", "N3"),
+]
 
-    31: {"name": "Yagapriya", "scale": [0,2,3,5,7,8,9]},
-    32: {"name": "Ragavardhini", "scale": [0,2,3,5,7,9,9]},
-    33: {"name": "Gangeyabhushani", "scale": [0,2,3,6,7,8,9]},
-    34: {"name": "Vagadheeswari", "scale": [0,2,3,6,7,9,9]},
-    35: {"name": "Sulini", "scale": [0,2,4,5,7,8,9]},
-    36: {"name": "Chalanata", "scale": [0,2,4,5,7,9,9]},
+def generate_72_melakarta():
+    ragas = {}
+    melakarta_number = 1
 
-    37: {"name": "Salagam", "scale": [0,1,3,5,7,8,11]},
-    38: {"name": "Jalarnavam", "scale": [0,1,3,5,7,9,11]},
-    39: {"name": "Jhalavarali", "scale": [0,1,3,6,7,8,11]},
-    40: {"name": "Navaneetam", "scale": [0,1,3,6,7,9,11]},
-    41: {"name": "Pavani", "scale": [0,1,4,5,7,8,11]},
-    42: {"name": "Raghupriya", "scale": [0,1,4,5,7,9,11]},
+    for madhyama in ["M1", "M2"]:
+        for ri, ga in RI_GA_COMBOS:
+            for dha, ni in DHA_NI_COMBOS:
+                ragas[melakarta_number] = {
+                    "name": f"Melakarta_{melakarta_number}",
+                    "scale": ["S", ri, ga, madhyama, "P", dha, ni]
+                }
+                melakarta_number += 1
 
-    43: {"name": "Gavambhodi", "scale": [0,2,3,5,7,8,11]},
-    44: {"name": "Bhavapriya", "scale": [0,2,3,5,7,9,11]},
-    45: {"name": "Subhapanthuvarali", "scale": [0,2,3,6,7,8,11]},
-    46: {"name": "Shadvidhamargini", "scale": [0,2,3,6,7,9,11]},
-    47: {"name": "Suvarnangi", "scale": [0,2,4,5,7,8,11]},
-    48: {"name": "Divyamani", "scale": [0,2,4,5,7,9,11]},
+    return ragas
 
-    49: {"name": "Dhavalambari", "scale": [0,1,3,5,7,8,10]},
-    50: {"name": "Namanarayani", "scale": [0,1,3,5,7,9,10]},
-    51: {"name": "Kamavardhini", "scale": [0,1,3,6,7,8,10]},
-    52: {"name": "Ramapriya", "scale": [0,1,3,6,7,9,10]},
-    53: {"name": "Gamanasrama", "scale": [0,1,4,5,7,8,10]},
-    54: {"name": "Vishwambari", "scale": [0,1,4,5,7,9,10]},
 
-    55: {"name": "Syamalangi", "scale": [0,2,3,5,7,8,10]},
-    56: {"name": "Shanmukhapriya", "scale": [0,2,3,5,7,9,10]},
-    57: {"name": "Simhendramadhyamam", "scale": [0,2,3,6,7,8,10]},
-    58: {"name": "Hemavati", "scale": [0,2,3,6,7,9,10]},
-    59: {"name": "Dharmavati", "scale": [0,2,4,5,7,8,10]},
-    60: {"name": "Neetimati", "scale": [0,2,4,5,7,9,10]},
+MELAKARTA_RAGAS = generate_72_melakarta()
 
-    61: {"name": "Kanthamani", "scale": [0,1,3,5,7,8,11]},
-    62: {"name": "Rishabhapriya", "scale": [0,1,3,5,7,9,11]},
-    63: {"name": "Latangi", "scale": [0,1,3,6,7,8,11]},
-    64: {"name": "Vachaspati", "scale": [0,1,3,6,7,9,11]},
-    65: {"name": "Mechakalyani", "scale": [0,2,4,6,7,9,11]},
-    66: {"name": "Chitrambari", "scale": [0,1,4,5,7,9,11]},
 
-    67: {"name": "Sucharitra", "scale": [0,2,3,5,7,8,11]},
-    68: {"name": "Jyotisvarupini", "scale": [0,2,3,5,7,9,11]},
-    69: {"name": "Dhatuvardhini", "scale": [0,2,3,6,7,8,11]},
-    70: {"name": "Nasikabhushani", "scale": [0,2,3,6,7,9,11]},
-    71: {"name": "Kosalam", "scale": [0,2,4,5,7,8,11]},
-    72: {"name": "Rasikapriya", "scale": [0,3,4,6,7,10,11]},
-}
+def get_all_raga_names():
+    return [r["name"] for r in MELAKARTA_RAGAS.values()]
 
-def get_raga_scale(raga_number):
-    return MELAKARTA_RAGAS[raga_number]
+
+def get_raga_swaras_by_name(raga_name):
+    for raga in MELAKARTA_RAGAS.values():
+        if raga["name"].lower() == raga_name.lower():
+            return raga["scale"]
+
+    raise ValueError(f"Invalid raga selected: {raga_name}")
+
+
+def get_raga_freqs(raga_name):
+    swaras = get_raga_swaras_by_name(raga_name)
+
+    semitone_map = {
+        "S": 0,
+        "R1": 1, "R2": 2, "R3": 3,
+        "G1": 2, "G2": 3, "G3": 4,
+        "M1": 5, "M2": 6,
+        "P": 7,
+        "D1": 8, "D2": 9, "D3": 10,
+        "N1": 9, "N2": 10, "N3": 11
+    }
+
+    freqs = []
+    for swara in swaras:
+        semitone = semitone_map[swara]
+        freq = BASE_FREQ * (2 ** (semitone / 12))
+        freqs.append(freq)
+
+    return freqs
